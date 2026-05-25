@@ -1,0 +1,74 @@
+{% load static %}
+<section class="owl-carousel active-product-area section_gap">
+		<!-- single product slide -->
+		<div class="single-product-slider">
+			<div class="container">
+				<div class="row justify-content-center">
+					<div class="col-lg-6 text-center">
+						<div class="section-title">
+							<h1>Latest Products</h1>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+
+					<!-- single product -->
+					 {% for objDTproductlatest in objDTproductlatest %}
+					<div class="col-lg-3 col-md-6">
+						<div class="single-product" >
+							<img class="img-fluid" src="{{ objDTproductlatest.productImage.url }}" alt="">
+							<div class="product-details">
+								<h6>
+									<a href="{% url 'single_product' objDTproductlatest.id %}" style="color: black;">
+										{{ objDTproductlatest.productName }}
+									</a>
+								</h6>
+								<div class="price">
+									<h6>${{ objDTproductlatest.price }}.00</h6>
+									
+								</div>
+								<div class="prd-bottom">
+
+									<a href="{% url 'add_to_cart' objDTproductlatest.id %}" class="social-info">
+										<span class="ti-bag"></span>
+										<p class="hover-text">add to bag</p>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+					{% endfor %}
+					<!-- single product -->
+					
+				</div>
+			</div>
+		</div>
+		<!-- single product slide -->
+		 <div class="single-product-slider">
+			<div class="container">
+				<div class="row justify-content-center">
+					<div class="col-lg-6 text-center">
+						<div class="section-title">
+							<h1>Coming Products</h1>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					 {% for objDTproductcoming in objDTproductcoming %}
+					<div class="col-lg-3 col-md-6">
+						<div class="single-product">
+							<img class="img-fluid" src="{{ objDTproductcoming.productImage.url }}" alt="">
+							<div class="product-details">
+								<h6>{{ objDTproductcoming.productName }}</h6>
+								<div class="price">
+									<h6>${{ objDTproductcoming.price}}</h6>
+								
+								</div>	
+							</div>
+						</div>
+					</div>
+					{% endfor %}
+					</div>
+			</div>
+		</div> 
+	</section>

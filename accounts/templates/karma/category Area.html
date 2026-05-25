@@ -1,0 +1,39 @@
+{% load static %}
+
+<section class="category-area">
+  <a href="{% url 'category' %}"> 
+    <h1 style="text-align: center; color: rgba(0, 255, 34, 1);">Categorys</h1>
+  </a>
+
+  <div class="container" style="padding-top: 50px;">
+    <div class="row justify-content-center">
+      {% for category in objTDCategory %}
+      <div class="col-lg-4 col-md-6">
+        <div class="single-deal">
+          <div class="overlay"></div>
+
+          <img
+            class="img-fluid w-100"
+            src="{{ category.CategoryImage.url }}"
+            alt="{{ category.CategoryName }}"
+            style="height: 300px;"
+          />
+
+          <a
+            href="{{ category.CategoryImage.url }}"
+            class="img-pop-up"
+            target="_blank"
+          >
+            <div class="deal-details">
+            <a href="{% url 'categorylist' category.id %}">
+              <h1 style="text-align: center; font-size: 1.5rem; color: rgba(255, 11, 7, 1);">{{ category.CategoryName }}</h1>
+            </a>
+              <h6 class="deal-title">{{ category.CategoryDetail }}</h6>
+            </div>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+<

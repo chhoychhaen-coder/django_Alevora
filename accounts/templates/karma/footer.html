@@ -1,0 +1,73 @@
+{% load static %}
+<footer class="footer-area section_gap">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3  col-md-6 col-sm-6">
+					{% for objDTfooterabout in objDTfooterabout %}
+					<div class="single-footer-widget">
+						<h6>{{ objDTfooterabout.title }}</h6>
+						<p>
+							{{ objDTfooterabout.description }}
+						</p>
+					</div>
+					{% endfor %}
+				</div>
+				<div class="col-lg-4  col-md-6 col-sm-6">
+					{% for objDTfooternewsletter in objDTfooternewsletter %}
+					<div class="single-footer-widget">
+						<h6>{{ objDTfooternewsletter.title }}</h6>
+						<p>{{ objDTfooternewsletter.description }}</p>
+						<div class="" id="mc_embed_signup">
+
+							{% comment %} <form target="_blank" novalidate="true" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01"
+							 method="get" class="form-inline">
+
+								<div class="d-flex flex-row">
+
+									<input class="form-control" name="EMAIL" placeholder="Enter Email" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Email '"
+									 required="" type="email">
+
+
+									<button class="click-btn btn btn-default"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></button>
+									<div style="position: absolute; left: -5000px;">
+										<input name="b_36c4fd991d266f23781ded980_aefe40901a" tabindex="-1" value="" type="text">
+									</div>
+								</div>
+								<div class="info"></div>
+							</form> {% endcomment %}
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+
+
+				<div class="col-lg-3  col-md-6 col-sm-6">
+					<div class="single-footer-widget mail-chimp">
+						<h6 class="mb-20">Instagram Feed</h6>
+						<ul class="instafeed d-flex flex-wrap" >
+							{% for objDTfooterinstagram in objDTfooterinstagram %}
+							<li ><img src="{{ objDTfooterinstagram.image.url }}" style="width: 100px; " alt=""></li>
+							{% endfor %} 
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-6 col-sm-6">
+					<div class="single-footer-widget">
+						<h6>Follow Us</h6>
+						<p>Let us be social</p>
+						<div class="footer-social d-flex align-items-center">
+							{% for objDTfooterscial in objDTfooterscial %}
+							<a href="{{ objDTfooterscial.url }}" style="color: white;">{{ objDTfooterscial.platform }}</a>
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="footer-bottom d-flex justify-content-center align-items-center flex-wrap">
+<p class="footer-text m-0">
+    &copy;<script>document.write(new Date().getFullYear());</script>  <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="#" target="_blank">Aloe Vera</a>
+</p>
+
+			</div>
+		</div>
+	</footer>

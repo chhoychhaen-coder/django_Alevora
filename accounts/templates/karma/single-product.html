@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zxx" class="no-js">
+
+{% include "karma/head.html" %} 
+<body>
+
+	 <!-- Start Header Area -->
+    {% include "karma/Header Area.html" %} 
+	<!-- End Header Area -->
+	
+	<!-- Start Banner Area -->
+	<section class="banner-area organic-breadcrumb" style="background-image: url('{% static 'karma/img/banner/newbackground.png' %}');" >
+		<div class="container">
+			<div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-end">
+				<div class="col-first">
+					<h1>Product Details Page</h1>
+					  <nav class="d-flex align-items-center">
+						<a href="/">Home<span class="lnr lnr-arrow-right"></span></a>
+						<a href="{% url 'category' %}">Shop<span class="lnr lnr-arrow-right"></span></a>
+						<a href="">product-details</a>
+					</nav>  
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- End Banner Area -->
+
+	<!--================Single Product Area =================-->
+	<div class="product_image_area">
+		<div class="container">
+			<div class="row s_product_inner">
+				<div class="col-lg-6">
+					<div class="s_Product_carousel">
+						<div class="single-prd-item">
+							<img class="img-fluid" src="{{ objTDprodactDetail.productImage.url }}" alt="">
+						</div>
+							{% for img in objTDprodactDetailimg %}
+							<div class="single-prd-item">
+								<img class="img-fluid" src="{{ img.productDetailImage.url }}" alt="">
+							</div>
+							{% endfor %}
+					</div>
+				</div>
+				<div class="col-lg-5 offset-lg-1">
+					<div class="s_product_text">
+						<h3>{{ objTDprodactDetail.productName }}</h3>
+						<h2>${{ objTDprodactDetail.price }}</h2>
+						<ul class="list">
+							<li><a class="active" href="#"><span>Category</span> : {{ objTDprodactDetail.categoryID|safe }}</a></li>
+							<li><a href="#"><span>Availibility</span> : {{ objTDprodactDetail.availability|safe }}</a></li>
+						</ul>
+						{{ objTDprodactDetail.productDescript|safe }}
+	
+						<div class="card_area d-flex align-items-center">
+							<a class="primary-btn" href="{% url 'add_to_cart' objTDprodactDetail.id %}">Add to Cart</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--================End Single Product Area =================-->
+
+	<!--================Product Description Area =================-->
+	<section class="product_description_area">
+		<div class="container">
+			<ul class="nav nav-tabs" id="myTab" role="tablist">
+				<li class="nav-item">
+					<a class="nav-link" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Description</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile"
+					 aria-selected="false">Information</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link active" id="review-tab" data-toggle="tab" href="#review" role="tab" aria-controls="review"
+					 aria-selected="false">Reviews</a>
+				</li>
+			</ul>
+			<div class="tab-content" id="myTabContent">
+				<div class="tab-pane fade" id="home" role="tabpanel" aria-labelledby="home-tab">
+					{{ objTDprodactDetailinfo.Description|safe }}
+				</div>
+				<div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+					{{ objTDprodactDetailinfo.Information|safe }}
+				</div>
+				<div class="tab-pane fade show active" id="review" role="tabpanel" aria-labelledby="review-tab">
+					{{ objTDprodactDetailinfo.Reviews|safe }}
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--================End Product Description Area =================-->
+
+	<!-- Start related-product Area -->
+	{% include "karma/related-product.html" %}
+	<!-- End related-product Area -->
+	  <!-- start footer Area -->
+	{% include "karma/footer.html" %}
+	<!-- End footer Area -->
+
+	<!-- start Js -->
+	{% include "karma/Js.html" %}
+	<!-- End Js -->
+
+</body>
+
+</html>

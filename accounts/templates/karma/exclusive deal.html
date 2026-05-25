@@ -1,0 +1,32 @@
+{% load static %}
+<h1 style ="text-align: center">Exclusive Deals</h1>
+<section class="exclusive-deal-area">
+    <div class="container-fluid">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-lg-6 no-padding exclusive-right">
+                <div class="active-exclusive-product-slider">
+                    <!-- Loop through products -->
+                    {% for product in objTDExclusiveProduct %}
+                    <div class="single-exclusive-slider">
+                        <img class="img-fluid" src="{{ product.product_image.url }}" alt="{{ product.product_name }}">
+                        <div class="product-details">
+                            <div class="price">
+                                <h6>${{ product.price }}</h6>
+                                {% if product.discount_price %}
+                                <h6 class="l-through">${{ product.discount_price }}</h6>
+                                {% endif %}
+                            </div>
+                            <h4>{{ product.product_name }}</h4>
+                            <div class="add-bag d-flex align-items-center justify-content-center">
+                                {% comment %} <a class="add-btn" href="#"><span class="ti-bag"></span></a>
+                                <span class="add-text text-uppercase">Add to Bag</span> {% endcomment %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zxx" class="no-js">
+
+{% include "karma/head.html" %} 
+
+<body>
+
+    <!-- Start Header Area -->
+	{% include "karma/Header Area.html" %} 
+	<!-- End Header Area -->
+
+    <!-- Start Banner Area -->
+    <section class="banner-area organic-breadcrumb"style="background-image: url('{% static 'karma/img/banner/newbackground.png' %}');" >
+        <div class="container">
+            <div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-end">
+                <div class="col-first">
+                    <h1>Blog Page</h1>
+                    <nav class="d-flex align-items-center">
+                        <a href="/">Home<span class="lnr lnr-arrow-right"></span></a>
+                        <a href="">Blog</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Banner Area -->
+
+    <!--================Blog Categorie Area =================-->
+    <section class="blog_categorie_area">
+        <div class="container">
+            <div class="row">
+                {% for objDTcategory in objDTcategory %}
+                <div class="col-lg-4">
+                    <div class="categories_post">
+                        <img src="{{ objDTcategory.CategoryImage.url }}" alt="post">
+                        <div class="categories_details">
+                            <div class="categories_text">
+                               <a href="{% url 'single_blog' objDTcategory.id %}">
+                                    <h5>{{ objDTcategory.CategoryName}}</h5>
+                                </a>
+                                <div class="border_line"></div>
+                                <p>{{ objDTcategory.CategoryDetail}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!--================Blog Categorie Area =================-->
+
+    <!--================Blog Area =================-->
+
+    <!--================Blog Area =================-->
+    <!-- start footer Area -->
+    {% include "karma/footer.html" %}
+    <!-- End footer Area -->
+
+    <!-- start Js -->
+	{% include "karma/Js.html" %}
+	<!-- End Js -->
+</body>
+
+</html>

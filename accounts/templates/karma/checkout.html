@@ -1,0 +1,258 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zxx" class="no-js">
+
+{% include "karma/head.html" %} 
+
+<body>
+
+    <!-- Start Header Area -->
+	{% include "karma/Header Area.html" %} 
+	<!-- End Header Area -->
+
+    <!-- Start Banner Area -->
+    <section class="banner-area organic-breadcrumb" style="background-image: url('{% static 'karma/img/banner/newbackground.png' %}');" >
+        <div class="container">
+            <div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-end">
+                <div class="col-first">
+                    <h1>Checkout</h1>
+                    <nav class="d-flex align-items-center">
+                        <a href="/">Home<span class="lnr lnr-arrow-right"></span></a>
+                        <a href="{% url 'checkout_view' %}">Checkout</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Banner Area -->
+
+    <!--================Checkout Area =================-->
+<section class="checkout_area section_gap">
+    <form method="post" action="{% url 'billing_add' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="container">
+
+            <!-- Billing Details -->
+            <div class="billing_details">
+                <div class="row">
+
+                    <!-- Billing Form -->
+                <div class="col-lg-8">
+                    <h3>Billing Details</h3>
+                    <form class="row contact_form" action="#" method="post" novalidate="novalidate">
+                        <div class="col-md-6 form-group p_star">
+                            <p>First Name<span>*</span></p>
+                            <input type="text" class="form-control" id="first" name="first_name">
+                        </div>
+                        <div class="col-md-6 form-group p_star">
+                            <p>Last Name<span>*</span></p>
+                            <input type="text" class="form-control" id="last" name="last_name">
+                        </div>
+                        <div class="col-md-6 form-group p_star">
+                            <p>Phone<span>*</span></p>
+                            <input type="text" class="form-control" id="number" name="phone">
+                        </div>
+                        <div class="col-md-6 form-group p_star">
+                            <p>Email<span>*</span></p>
+                            
+                            <input type="text" class="form-control" id="email" name="email">
+                        </div>
+                        <div class="col-md-12 form-group p_star">
+                            <p>Country<span>*</span></p>
+                            <input type="text" class="form-control" id="country" name="country">
+                        </div>
+                        <div class="col-md-12 form-group p_star">
+                            <p>Address<span>*</span></p>
+                            <input type="text" class="form-control" id="address" name="address">
+                        </div>
+                        <div class="col-md-12 form-group p_star">
+                            <p>Town/City<span>*</span></p>
+                            <input type="text" class="form-control" id="city" name="town">
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <p>Postcode / ZIP<span>*</span></p>
+                            <input type="text" class="form-control" id="zip" name="postcode" placeholder="Postcode/ZIP">
+                        </div>
+                </div>
+
+
+                    <!-- Order Summary -->
+                    <div class="col-lg-4">
+                        <div class="order_box p-4 shadow-sm rounded bg-white">
+                            <h3 class="mb-4 text-center">Your Order</h3>
+
+                            <!-- Cart Items -->
+                            <div class="table-responsive">
+                                <table class="table align-middle text-center">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="text-start">Product</th>
+                                            <th>Price</th>
+                                            <th>Qty</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if cart %}
+                                            {% for id, item in cart.items %}
+                                            <tr>
+                                                <td class="text-start">
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <img src="{{ item.image }}" width="55" height="55" class="rounded border" alt="">
+                                                        <span class="fw-medium">{{ item.productName }}</span>
+                                                    </div>
+                                                </td>
+                                                <td>${{ item.price|floatformat:2 }}</td>
+                                                <td>{{ item.quantity }}</td>
+                                                <td class="fw-bold">${{ item.total|floatformat:2 }}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        {% else %}
+                                            <tr>
+                                                <td colspan="4" class="text-muted py-4">Your cart is empty</td>
+                                            </tr>
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Subtotal & Total -->
+                            <ul class="list-group mb-3">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Subtotal</span>
+                                    <strong>${{ subtotal }}</strong>
+                                </li>
+                            </ul>
+
+                            <!-- Hidden total input for POST -->
+                            <input type="hidden" name="total" value="{{ total_price|floatformat:2 }}">
+
+                                                <!-- Payment Options -->
+                        <div class="mb-3">
+                        <h5 class="mb-2">Payment Method</h5>
+
+                        <div class="form-check">
+                            <input class="form-check-input payment-radio" type="radio" name="payment" value="acleda" checked>
+                            <label class="form-check-label">ACLEDA Bank</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input payment-radio" type="radio" name="payment" value="aba">
+                            <label class="form-check-label">ABA Bank</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input payment-radio" type="radio" name="payment" value="wing">
+                            <label class="form-check-label">Wing</label>
+                        </div>
+                        </div>
+                            <!-- Upload QR -->
+                                                        
+                            <div class="mb-3">
+                                {% for bank in objDTbankQRCode %}
+
+                                    <div class="qr-box {% if bank.bank_name != 'acleda' %}d-none{% endif %}"
+                                        id="qr-{{ bank.bank_name }}">
+                                        <img src="{{ bank.qr_image.url }}"
+                                            alt="{{ bank.get_bank_name_display }}"
+                                            style="max-width:150px;">
+                                    </div>
+                                    {% endfor %}
+                                    <a target="_blank"
+                                        id="aba-paynow"
+                                        rel="noopener noreferrer"
+                                        href="https://link.payway.com.kh/aba?id=16A9F070962A&dynamic=true&source_caller=sdk&pid=af_app_invites&link_action=abaqr&shortlink=uydrylh4&amount={{ subtotal }}&created_from_app=true&acc=011184291&af_siteid=968860649&userid=16A9F070962A&code=414209&c=abaqr&af_referrer_uid=1731824155729-0351055">Pay now
+                                    </a>
+
+                            </div>
+
+
+
+                            <label class="form-label fw-bold">Upload Receipt</label>
+                            <input type="file" name="qr_code_image" class="form-control" accept="image/*"> 
+                            
+                                <div style="text-align:center; margin-top:25px;">
+                                    <input 
+                                        type="submit" 
+                                        value="PLACE ORDER"
+                                        style="
+                                            border: none;
+                                            outline: none;
+                                            padding: 14px 40px;
+                                            background: #2563eb;
+                                            color: #ffffff;
+                                            font-size: 14px;
+                                            font-weight: 600;
+                                            border-radius: 30px;
+                                            cursor: pointer;
+                                            transition: all 0.3s ease;
+                                        "
+                                        onmouseover="this.style.background='#1e40af'"
+                                        onmouseout="this.style.background='#2563eb'"
+                                    >
+                                </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </form>
+</section>
+
+
+    <!-- start footer Area -->
+    {% include "karma/footer.html" %}
+    <!-- End footer Area -->
+
+    <!-- start Js -->
+	{% include "karma/Js.html" %}
+	<!-- End Js -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const paymentRadios = document.querySelectorAll('.payment-radio');
+    const abaPaynow = document.getElementById('aba-paynow');
+
+    function updatePaymentUI(value) {
+
+        // hide all QR
+        document.querySelectorAll('.qr-box').forEach(qr => {
+            qr.classList.add('d-none');
+        });
+
+        // show selected QR
+        const selectedQR = document.getElementById('qr-' + value);
+        if (selectedQR) {
+            selectedQR.classList.remove('d-none');
+        }
+
+        // show/hide ABA Paynow link
+        if (value === 'aba') {
+            abaPaynow.classList.remove('d-none');
+        } else {
+            abaPaynow.classList.add('d-none');
+        }
+    }
+
+    // 🔥 auto run on page load (ABA first)
+    const checkedRadio = document.querySelector('.payment-radio:checked');
+    if (checkedRadio) {
+        updatePaymentUI(checkedRadio.value);
+    }
+
+    // when change radio
+    paymentRadios.forEach(radio => {
+        radio.addEventListener('change', function () {
+            updatePaymentUI(this.value);
+        });
+    });
+
+});
+</script>
+
+
+
+</body>
+
+</html>

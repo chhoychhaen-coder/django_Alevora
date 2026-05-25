@@ -1,0 +1,60 @@
+{% load static %}
+
+<section class="related-product-area section_gap_bottom">
+    <div class="container">
+
+        <!-- Title + Category Detail -->
+        <div class="row justify-content-center">
+            <div class="col-lg-6 text-center">
+                <div class="section-title" style="padding-top: 100px;">
+                    <h1>Deals of the Week</h1>
+                    {% for category in objDTcategorydealweek %}
+                        <p>{{ category.CategoryDetail }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Products + Category Image -->
+        <div class="row">
+
+            <!-- Products -->
+            <div class="col-lg-9">
+                <div class="row">
+                    {% for product in objTDproductdealweek %}
+                    <div class="col-lg-4 col-md-4 col-sm-6 mb-20">
+                        <div class="single-related-product d-flex">
+                            <img src="{{ product.productImage.url }}" 
+                                 alt="{{ product.productName }}" 
+                                 style="width: 100px;">
+
+                            <div class="desc">
+                                
+								{{ product.productName }}
+                                <div class="price">
+                                    <h6>${{ product.price }}.00</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Category Image (Right Side) -->
+            <div class="col-lg-3">
+                {% for category in objDTcategorydealweek %}
+                <div class="ctg-right mb-3">
+					<a href="{% url 'categorylist' category.id %}" class="title">
+								
+                    <img src="{{ category.CategoryImage.url }}" 
+                         alt="Category Image" 
+                         class="img-fluid">
+						 </a>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</section>

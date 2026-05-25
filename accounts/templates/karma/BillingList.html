@@ -1,0 +1,156 @@
+{% load static %}
+{% include "karma/head.html" %} 
+{% include "karma/Header Area.html" %} 
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .billing-title {
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin: 30px 0 20px;
+    }
+
+    .billing-table-container {
+        max-width: 1200px;
+        margin: 0 auto 50px;
+        overflow-x: auto;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        background-color: #fff;
+    }
+
+    .billing-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+    }
+
+    .billing-table th,
+    .billing-table td {
+        padding: 15px 20px;
+        text-align: left;
+    }
+
+    .billing-table th {
+        background-color: #2980b9;
+        color: #fff;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 14px;
+    }
+
+    .billing-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .billing-table tr:hover {
+        background-color: #ecf0f1;
+        transition: 0.3s;
+    }
+
+    .billing-table img {
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        max-width: 80px;
+        height: auto;
+    }
+
+    .no-receipt {
+        color: #999;
+        font-style: italic;
+    }
+
+    /* Breadcrumb Styling */
+    .banner-area h1 {
+        font-size: 36px;
+        color: #fff;
+    }
+
+    .banner-area nav a {
+        color: #fff;
+        margin-right: 10px;
+        text-decoration: none;
+    }
+
+    .banner-area nav a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .billing-table th, .billing-table td {
+            padding: 12px 10px;
+        }
+
+        .billing-table img {
+            max-width: 60px;
+        }
+
+        .banner-area h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<section class="banner-area organic-breadcrumb" style="background-image: url('{% static 'karma/img/banner/newbackground.png' %}');">
+    <div class="container">
+        <div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-end">
+            <div class="col-first">
+                <h1>Billing List</h1>
+                <nav class="d-flex align-items-center">
+                    <a href="/">Home<span class="lnr lnr-arrow-right"></span></a>
+                    <a href="">Billing List</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<h2 class="billing-title">All Billing Records</h2>
+
+<div class="billing-table-container">
+    <table class="billing-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Total</th>
+                <th>Receipt</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bill in billings %}
+            <tr>
+                <td>{{ bill.first_name }} {{ bill.last_name }}</td>
+                <td>{{ bill.phone }}</td>
+                <td>{{ bill.email }}</td>
+                <td>{{ bill.address }}</td>
+                <td>${{ bill.total }}</td>
+                <td>
+                    {% if bill.qr_code_image %}
+                        <img src="{{ bill.qr_code_image.url }}" alt="Receipt">
+                    {% else %}
+                        <span class="no-receipt">No Receipt</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center;">No billing records found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% include "karma/footer.html" %}
+{% include "karma/Js.html" %}
